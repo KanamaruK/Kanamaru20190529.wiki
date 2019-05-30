@@ -8,11 +8,12 @@ p(. 基本的に、kubectlコマンドは明示的に、参照先を指定しな
 なので、get コマンドでpodやsrv確認するときは、all指定したり、ネームスペース指定する必要ある
 
 
-h3. kubectl run
+h3. run
 
 * 例
 <pre>あ</pre>
 
+h3. expose
 
 h2. 用語とか考え方
 
