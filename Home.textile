@@ -1,0 +1,15 @@
+h1. くべ
+
+h2. kubectlコマンド
+
+h3. kubectl run
+
+* 例
+<pre>あ</pre>
+
+
+h2. 用語とか考え方
+
+h3. Pod
+
+
