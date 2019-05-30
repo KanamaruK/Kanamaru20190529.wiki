@@ -8,10 +8,26 @@ p(. 基本的に、kubectlコマンドは明示的に、参照先を指定しな
 なので、get コマンドでpodやsrv確認するときは、all指定したり、ネームスペース指定する必要ある
 
 
+h3. get
+
+p(. 
+
+* 書式
+<pre><code>$ kubectl get 対象リソース</code></pre>
+** 対象リソース
+*** pods
+*** 「kubectl get all」と指定すると、pod、deployment、replicaset等全ての情報を参照できる？
+** 「-A」オプションで、全てのネームスペースのPodを確認できる
+** 「-n ネームスぺース名」で指定したネームスペースのPodを確認できる
+
+
 h3. run
 
+p(. runコマンドを実行すると、Pod、ReplidcaSet、Deploymentのコンポーネントを生成する
+
 * 例
-<pre>あ</pre>
+<pre>$ kubectl run guestbook --image=ibmcom/guestbook:v1</pre>
+** guestbook を
 
 h3. expose
 
