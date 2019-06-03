@@ -2,47 +2,41 @@ h1. レジストリ作成
 
 レジストリを作って、コンテナイメージを格納しませう
 
-h2. 準備
-
-h3. IBMクラウドCLIコンテナレジストリプラグインのインストール
+h2. 【準備】IBMクラウドCLIコンテナレジストリプラグインのインストール
 
 * 事前にインストール済みであれば不要
 * GitbashからコマンドでIBM Cloudへコマンドでレジストリ操作するのにいるです
 
-h2. 作業
+h2. レジストリへの接続
 
-h3. CLIでIBM Cloud アカウントにログイン
-
+# CLIでIBM Cloud アカウントにログイン
 <pre><code>ibmcloud login -a https://cloud.ibm.com</code></pre>
-
-
-h3. レジストリにネームスペースを作成
-
+# レジストリにネームスペースを作成
 <pre><code>ibmcloud cr namespace-add <my_namespace></code></pre>
 * 自分、またはチーム用の名前空間を作成する
-
-h3. ローカルの Docker デーモンのログを IBM Cloud Container Registry に記録
-
+# ローカルの Docker デーモンのログを IBM Cloud Container Registry に記録
 <pre><code>ibmcloud cr login</code></pre>
 
 h2. テストイメージでやってみる
 
-h3. 【ローカル】テスト用イメージをDockerHubから取得
-
+# 【ローカル】テスト用イメージをDockerHubから取得
 <pre><code>docker pull hello-world</code></pre>
-
-h3. 【ローカル】イメージにタグをつける
-
+# 【ローカル】イメージにタグをつける
 <pre><code>docker tag hello-world jp.icr.io/<my_namespace>/<my_repository>:<my_tag></code></pre>
-
-h3. レジストリにイメージをプッシュ
-
+# レジストリにイメージをプッシュ
 <pre><code>docker push jp.icr.io/<my_namespace>/<my_repository>:<my_tag></code></pre>
-
-h3. レジストリ確認
-
+# レジストリ確認
 <pre><code>ibmcloud cr image-list</code></pre>
 
-h3. レジストリからイメージ取得
+h2. レジストリからイメージ取得
 
-h3. ネームスペースへsecretの作成
+# デフォルトネームスペースのSecretを該当ネームスペースにコピー
+<pre><code>kubectl get secret default-jp-icr-io -o yaml | sed 's/default/<new-namespace>/g' | kubectl -n <new-namespace> create -f -
+</code></pre>
+
+
+　　②imagePullSecretに上記のsecretを指定したyamlをapply
+　　　kubectl apply -f deploy.yaml
+　　　⇒コンテナ以下の設定部分を下記のように書いて、imagePullSecretを指定
+　　  imagePullSecrets:
+　　    - name: <secret_name>
