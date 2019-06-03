@@ -1,13 +1,18 @@
-h1. kubectlコマンド
 
-p(. マスターノード（マスターサーバー）へ、このコマンドを使って、命令する
+p(. 以下のIKSのハンズオンの情報
+
+* IKSのハンズオン
+"https://github.com/ibm-cloud-labs/iks-handson":https://github.com/ibm-cloud-labs/iks-handson
+
+h1. kubectlコマンド
 
 h2. 予備知識
 
-基本的に、kubectlコマンドは明示的に、参照先を指定しないと
+* マスターノード（マスターサーバー）へ、このコマンドを使って、命令する
+
+* 基本的に、kubectlコマンドは明示的に、参照先を指定しないと
 デフォルトのネームスペースを引っ張ってきたり、前に実行したネームスペースで実行される？
-　
-なので、get コマンドでpodやsrv確認するときは、all指定したり、ネームスペース指定する必要ある
+* getコマンドでpodやsvc（service）確認するときは、all指定したり、ネームスペース指定する必要ある
 
 
 h2. get
