@@ -1,13 +1,36 @@
 h1. はじめに
 
-P(. kube関連のメモ
+kube関連のメモwiki
+ここがhomeで、用途に応じて、リンク作ってく。
 
-h2. メモ
+h1. kubeる
 
-* 各wikiへのリンクの張り方
-<pre>
-[[くべべ|くべべ]]
-</pre>
+h2. 事前準備
+
+* [[kubernetes利用準備|kubernetes利用準備]]
+
+h2. 触ってみる
+
+* [[レジストリ作成|レジストリ作成]]
+* [[kubernetes考え方、コマンド使い方|kubernetes考え方、コマンド使い方]]
+
+h2. メトリクス収集
+
+h3. PrometheusとGrafana
+
+* [[PrometheusとGrafana|PrometheusとGrafana]]
+
+h2. 分散トレーシング
+
+h3. Jaeger
+
+* [[Jaeger|Jaeger]]
+
+h2. ログ収集
+
+h3. EFK（Elasticsearch、fluentd、kibana）
+
+* [[EFK（Elasticsearch、fluentd、kibana）|EFK（Elasticsearch、fluentd、kibana）]]
 
 
 
