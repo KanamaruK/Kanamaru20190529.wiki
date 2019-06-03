@@ -45,7 +45,7 @@ IBM Cloud Kubernetes Service （IKS）でKubernetesを利用するにあたり�
 
 h2. 利用準備
 
-* kubernetes利用にあたって、入れておく各ツール
+kubernetes利用にあたって、入れておく各ツール
 
 h3. Gitbashのインストール
 
