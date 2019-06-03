@@ -1,47 +1,14 @@
-h1. くべ
+h1. はじめに
 
+P(. kube関連のメモ
+
+h2. メモ
+
+* 各wikiへのリンクの張り方
+<pre>
 [[くべべ|くべべ]]
+</pre>
 
-
-h2. kubectlコマンド
-
-p(. 基本的に、kubectlコマンドは明示的に、参照先を指定しないと
-デフォルトのネームスペースを引っ張ってきたり、前に実行したネームスペースで実行される？
-　
-なので、get コマンドでpodやsrv確認するときは、all指定したり、ネームスペース指定する必要ある
-
-
-h3. get
-
-p(. 
-
-* 書式
-<pre><code>$ kubectl get 対象リソース</code></pre>
-** 対象リソース
-*** pods
-*** 「kubectl get all」と指定すると、pod、deployment、replicaset等全ての情報を参照できる？
-** 「-A」オプションで、全てのネームスペースのPodを確認できる
-** 「-n ネームスぺース名」で指定したネームスペースのPodを確認できる
-
-
-h3. run
-
-p(. Pod、ReplidcaSet、Deploymentのコンポーネントを生成する。
-
-* 例
-<pre>$ kubectl run guestbook --image=ibmcom/guestbook:v1</pre>
-** 「ibmcom/guestbook」のv1のイメージ引っ張って持ってきて、guestbook をという名前のコンポーネントを各種生成する
-
-h3. expose
-
-p(. 外部からアクセスするためのポート設定したりする「サービス」オブジェクトの設定
-
-
----
-
-h2. 用語とか考え方
-
-h3. Pod
 
 
 
