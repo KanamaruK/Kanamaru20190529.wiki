@@ -15,12 +15,11 @@ h2. IKSクラスタ作成
 ■対応内容
 
 * 以下参考URLを参照して対応
+* 参考URL
+** "https://github.com/ibm-cloud-labs/iks-handson-setup/blob/master/README.md":https://github.com/ibm-cloud-labs/iks-handson-setup/blob/master/README.md
+** "https://speakerdeck.com/motuo1201/chu-xin-zhe-demokuberneteswoti-yan-siyou":https://speakerdeck.com/motuo1201/chu-xin-zhe-demokuberneteswoti-yan-siyou
 
-■参考URL
-* "https://github.com/ibm-cloud-labs/iks-handson-setup/blob/master/README.md":https://github.com/ibm-cloud-labs/iks-handson-setup/blob/master/README.md
-* "https://speakerdeck.com/motuo1201/chu-xin-zhe-demokuberneteswoti-yan-siyou":https://speakerdeck.com/motuo1201/chu-xin-zhe-demokuberneteswoti-yan-siyou
-
-
+■構築内容
 * スペック
 ** プラン：標準
 ** リソースグループ：お名前つける
@@ -40,9 +39,11 @@ h2. IKSクラスタ作成
 
 h2. 利用準備
 
+* kube利用にあたって、入れておく各ツール
+
 h3. Gitbashのインストール
 
-
+* 
 
 h3. IMBクラウドCLIのインストール
 
