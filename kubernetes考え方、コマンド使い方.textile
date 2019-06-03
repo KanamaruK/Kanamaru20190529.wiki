@@ -1,5 +1,55 @@
-h1. 
+h1. kubectlコマンド
 
-h2. 
+p(. マスターノード（マスターサーバー）へ、このコマンドを使って、命令する
 
-h3. 
+h2. 予備知識
+
+基本的に、kubectlコマンドは明示的に、参照先を指定しないと
+デフォルトのネームスペースを引っ張ってきたり、前に実行したネームスペースで実行される？
+　
+なので、get コマンドでpodやsrv確認するときは、all指定したり、ネームスペース指定する必要ある
+
+
+h2. get
+
+* pod、deployment、replicaset等のリソース情報を取得できる
+* 書式
+<pre><code>$ kubectl get 対象リソース</code></pre>
+** 対象リソース
+*** pods
+*** 「kubectl get all」と指定すると、pod、deployment、replicaset等全ての情報を参照できる？
+** 「-A」オプションで、全てのネームスペースのPodを確認できる
+** 「-n ネームスぺース名」で指定したネームスペースのPodを確認できる
+* node情報もとれる
+<pre><code>kubectl get nodes</code></pre>
+
+h2. run
+
+p(. Pod、ReplidcaSet、Deploymentのコンポーネントを生成する。
+
+* 例
+<pre>$ kubectl run guestbook --image=ibmcom/guestbook:v1</pre>
+** 「ibmcom/guestbook」のv1のイメージ引っ張って持ってきて、guestbook をという名前のコンポーネントを各種生成する
+
+h2. expose
+
+p(. 外部からアクセスするためのポート設定したりする「Service」リソースの設定
+
+$ kubectl expose deployment guestbook --type="NodePort" --port=3000
+
+
+---
+
+h1. 用語とか考え方
+
+h2. 基本
+
+h3. Pod
+
+h2. リソース
+
+h3. Service
+
+* リソースの一つです。クラスター内のPod間通信を制御したり、外部からのリクエストを適切なPodにルーティングさせるなどの役割を担う
+* Serviceの種類には、NodePort，LoadBalancer，Ingressなどがある
+* 逆説的に、Serviceがないと、deploymentしても外部からのアクセスできない
