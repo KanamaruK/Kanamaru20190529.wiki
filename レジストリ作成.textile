@@ -11,20 +11,37 @@ h3. IBMクラウドCLIコンテナレジストリプラグインのインスト�
 
 h2. 作業
 
-h3. CLIでIBMクラウド、コンテナレジストリにログイン
+h3. CLIでIBM Cloud アカウントにログイン
+
+<pre><code>ibmcloud login -a https://cloud.ibm.com</code></pre>
 
 
 h3. レジストリにネームスペースを作成
 
+<pre><code>ibmcloud cr namespace-add <my_namespace></code></pre>
+* 自分、またはチーム用の名前空間を作成する
+
+h3. ローカルの Docker デーモンのログを IBM Cloud Container Registry に記録
+
+<pre><code>ibmcloud cr login</code></pre>
+
+h2. テストイメージでやってみる
 
 h3. 【ローカル】テスト用イメージをDockerHubから取得
 
+<pre><code>docker pull hello-world</code></pre>
+
 h3. 【ローカル】イメージにタグをつける
 
+<pre><code>docker tag hello-world jp.icr.io/<my_namespace>/<my_repository>:<my_tag></code></pre>
 
 h3. レジストリにイメージをプッシュ
 
+<pre><code>docker push jp.icr.io/<my_namespace>/<my_repository>:<my_tag></code></pre>
+
 h3. レジストリ確認
+
+<pre><code>ibmcloud cr image-list</code></pre>
 
 h3. レジストリからイメージ取得
 
