@@ -50,7 +50,7 @@ h3. Kibana
 ** Kibanaの参照する、elasticsercheの指定がダメらしい
 *** バージョン7だと不要だけど、6だとelasticsearchのPod名が違うから、修正する必要があるらしい
 6で生成される「elasticsearch-client」をelasticsearchのホストに指定しろとのこと
-* 以下内容でvalues.yamlを作成
+* 以下内容でvalues.yamlを作成（ベースの記法は、githubに公開されてるvalues.yaml）
 <pre><code>files:
   kibana.yml:
     ## Default Kibana configuration from kibana-docker.
