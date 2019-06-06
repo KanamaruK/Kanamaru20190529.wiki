@@ -2,13 +2,43 @@ h1. 構築
 
 h2. はじめに
 
-h3. 要件
+* 構築手順とゆーよりは、トライ＆エラーのログ
 
-h3. 注意点
+h3. 要件、目的
+
+* kubernetes上で立ち上げる
+* それぞれhelmでインストール
+* Elasticserachを永続ボリューム化する
+
+
+h3. 予備知識
+
+* helmインストール書式
+<pre><code>helm install --name 名前 helmのリポジトリ指定</code></pre>
+**  --で各種オプション渡せる
+** -f でファイルを指定できる。
+実施したい内容のパラメータ設定したymlファイルをローカルに作って実行したいときに使う
+** 例
+<pre><code>$ helm install --name elasticsearch elastic/elasticsearch --version 7.1.0 --set imageTag=7.1.0 --set replicas=1 --namespace logging
+</code></pre>
+
+* helmアンインストール
+<pre><code>helm delete --purge 名前</code></pre>
+** --purgeつけないと、データが残って同じ名前でインストールとかできなくなるので、構築を試す段では指定推奨
+*** ロールバック用とかに残るものらしい
+*** インストール時にオプション指定することで、対処も可能（方法はググって）
+** 例
+<pre><code>helm delete --purge elasticsearch</code></pre>
+
 
 h2. 手順
 
 h3. elasticserche
+
+* 永続ボリュームなしだと、最新の7.1.0インストール可能
+* 永続ボリュームありにすると7.1.0立ち上がらない
+* stableでは永続ボリュームありでも立ち上がる
+
 
 h3. Kibana
 
