@@ -6,6 +6,8 @@ h2. 学習系
 "https://qiita.com/hana_shin/items/ef1a20239001ac83a78d":https://qiita.com/hana_shin/items/ef1a20239001ac83a78d
 * Kubernetes: アプリケーションのデバッグ方法 (kubectl exec など)
 "https://qiita.com/tkusumi/items/a62c209972bd0d4913fc":https://qiita.com/tkusumi/items/a62c209972bd0d4913fc
+* Kubernetes サービス・タイプについて
+"https://cloud.ibm.com/docs/containers?topic=containers-cs_network_planning#external":https://cloud.ibm.com/docs/containers?topic=containers-cs_network_planning#external
 
 h2. Githubとかhelmとか
 
