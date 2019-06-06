@@ -16,6 +16,12 @@ h2. Githubとかhelmとか
 * stable/kibana
 "https://github.com/helm/charts/tree/master/stable/kibana":https://github.com/helm/charts/tree/master/stable/kibana
 
+h2. アプリ別
+
+h3. 
+
+* 初心者のためのElasticsearchその2 -いろいろな検索-
+"https://dev.classmethod.jp/etc/es-02/":https://dev.classmethod.jp/etc/es-02/
 
 h2. 調査系
 
