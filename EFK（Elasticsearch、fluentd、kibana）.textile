@@ -14,8 +14,8 @@ h3. 要件、目的
 h3. 予備知識
 
 * helmインストール書式
-<pre><code>helm install --name 名前 helmのリポジトリ指定</code></pre>
-**  --で各種オプション渡せる
+<pre><code>$ helm install --name 名前 helmのリポジトリ指定</code></pre>
+**  - -で各種オプション渡せる
 ** -f でファイルを指定できる。
 実施したい内容のパラメータ設定したymlファイルをローカルに作って実行したいときに使う
 ** 例
@@ -23,12 +23,12 @@ h3. 予備知識
 </code></pre>
 
 * helmアンインストール
-<pre><code>helm delete --purge 名前</code></pre>
+<pre><code>$ helm delete --purge 名前</code></pre>
 ** --purgeつけないと、データが残って同じ名前でインストールとかできなくなるので、構築を試す段では指定推奨
 *** ロールバック用とかに残るものらしい
 *** インストール時にオプション指定することで、対処も可能（方法はググって）
 ** 例
-<pre><code>helm delete --purge elasticsearch</code></pre>
+<pre><code>$ helm delete --purge elasticsearch</code></pre>
 
 
 h2. 手順
@@ -38,8 +38,40 @@ h3. elasticserche
 * 永続ボリュームなしだと、最新の7.1.0インストール可能
 * 永続ボリュームありにすると7.1.0立ち上がらない
 * stableでは永続ボリュームありでも立ち上がる
-
+* 最終的にstableの6.7.0を以下でインストール
+<pre><code>$ helm install --name elasticsearch stable/elasticsearch --set data.replicas=1 --namespace logging</code></pre>
 
 h3. Kibana
 
+* 続いてKibanaのインストールをしたが、Podが立ち上がらない
+** elasticsercheとKibanaは同一バージョンじゃないとよろしくないとのこと
+* ということで、Kibanaもstableから取得してインストール
+** podは起動したが、httpアクセスするとエラー
+** Kibanaの参照する、elasticsercheの指定がダメらしい
+*** バージョン7だと不要だけど、6だとelasticsearchのPod名が違うから、修正する必要があるらしい
+6で生成される「elasticsearch-client」をelasticsearchのホストに指定しろとのこと
+* 以下内容でvalues.yamlを作成
+<pre><code>files:
+  kibana.yml:
+    ## Default Kibana configuration from kibana-docker.
+    server.name: kibana
+    server.host: "0"
+    ## For kibana < 6.6, use elasticsearch.url instead
+    elasticsearch.hosts: http://elasticsearch-client:9200
+</code></pre>
+* 作ったvalues.yamlを指定してインストール
+<pre><code>$ helm install --name kibana stable/kibana --set service.type=NodePort --namespace logging -f values.yaml</code></pre>
+
+
 h3. fluentd
+
+* とりあえずインストール実施
+<pre><code>$ helm repo add kiwigrid https://kiwigrid.github.io
+$ helm install --name fluentd-elasticsearch-sandbox --namespace ikeda-sandbox --set elasticsearch.host=elasticsearch-master -f values.yaml kiwigrid/fluentd-elasticsearch
+</code></pre>
+* 2つのノードがあるが、片方のノード用のpodだけ立ち上がって、もう片方が立ち上がらない
+* それに付随して、デーモンセットも立ち上がらない
+* エラーみるとイメージのpullができないっぽい
+* 一日寝かせて、翌日確認したら、「10.212.14.66」ノード用のPod、デーモンセット立ち上がってた
+* 当該ノードにイメージがなかったからpullに時間かかってたとか、ネットワークの問題があったとかな
+
