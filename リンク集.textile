@@ -1,0 +1,20 @@
+h1. 各種リンク集
+
+h2. 学習系
+
+* kubectlコマンド
+"https://qiita.com/hana_shin/items/ef1a20239001ac83a78d":https://qiita.com/hana_shin/items/ef1a20239001ac83a78d
+
+
+h2. Githubとかhelmとか
+
+* stable/elasticsearch
+"https://github.com/helm/charts/tree/master/stable/elasticsearch":https://github.com/helm/charts/tree/master/stable/elasticsearch
+* stable/kibana
+"https://github.com/helm/charts/tree/master/stable/kibana":https://github.com/helm/charts/tree/master/stable/kibana
+
+
+h2. 調査系
+
+* eLasticsearch7のエラー
+"https://github.com/elastic/helm-charts/issues/137":https://github.com/elastic/helm-charts/issues/137
