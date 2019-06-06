@@ -41,6 +41,14 @@ h3. elasticserche
 * 最終的にstableの6.7.0を以下でインストール
 <pre><code>$ helm install --name elasticsearch stable/elasticsearch --set data.replicas=1 --namespace logging</code></pre>
 
+＜※追加要件＞
+* 後日、elasticsearchの挙動がイエローであんまよろしくないとのことが発覚
+** dateのレプリカセットが2がデフォルトだが、1で指定していた
+** elasticsearch自身がノードのような構成を持っているらしく、そこで、1にしていたことで、リソース的な問題があった模様
+
+
+
+
 h3. Kibana
 
 * 続いてKibanaのインストールをしたが、Podが立ち上がらない
