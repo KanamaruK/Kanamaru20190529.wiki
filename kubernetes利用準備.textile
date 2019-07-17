@@ -8,41 +8,6 @@ h2. クラウド環境
 * IBMユーザー作成してもらう
 * IBMクラウドへ接続する
 
-※課題
-* 事前に準備してもらったのでノウハウがない
-
-h2. IKSクラスタ作成
-
-IBM Cloud Kubernetes Service （IKS）でKubernetesを利用するにあたり、
-まずはクラスタを作成する必要がある。
-
-* クラスタは、ノード（サーバー）を群として、一つに見立てるみたいなやつ
-
-■対応内容
-
-* 以下参考URLを参照して対応
-* 参考URL
-** "https://github.com/ibm-cloud-labs/iks-handson-setup/blob/master/README.md":https://github.com/ibm-cloud-labs/iks-handson-setup/blob/master/README.md
-** "https://speakerdeck.com/motuo1201/chu-xin-zhe-demokuberneteswoti-yan-siyou":https://speakerdeck.com/motuo1201/chu-xin-zhe-demokuberneteswoti-yan-siyou
-
-■構築内容
-* スペック
-** プラン：標準
-** リソースグループ：お名前つける
-** 地域：Asia Pacific
-** ロケーション：
-*** 単一ゾーン
-*** Tokyo 02
-*** マスター・サービス・エンドポイント：パブリックのみ（デフォルト）
-** Kubernetesバージョン：1.13.6（Stable、デフォルト。今後は最新を使用）
-*** （3か月でバージョンアップ、2つ前しかサポートされないため）
-** ワーカーノード：
-*** 4コア、メモリ16G、仮想-共有、Ubuntu18
-** ローカル・ディスクの暗号化：あり（デフォルト）
-** ワーカーノード数：1
-*** シングルノードでクラスタ作成
-*** 後日、ノード追加を対応。
-
 h2. 利用準備
 
 kubernetes利用にあたって、入れておく各ツール
