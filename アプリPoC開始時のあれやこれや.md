@@ -8,97 +8,14 @@
 
 # 利用するツール
 
-## Gitbash
+|名前|説明|用途|導入対象者|備考|
+|---|---|---|---|---|
+|[[Gitbash]]|Windows上でBashやgitコマンドが利用できるようになるツール|kubernetesのコントールやgitのコマンドでの利用|他でも代用可能な機能なので希望者|　　|
+|[[VSCode]]|色んな言語に対応したコードエディター|git、kubernetes用途は様々|全員入れた方がよい|拡張機能を追加することで、kuernetesやgitとの連携も行える|
+|[[Ubuntu]]|LinuxOS|Windowsに仮想OSとしてインストールしておくと、Windowsじゃ利用できないものをローカル上で実行できる|必要に応じて|　　|
+|[[Docker for Windows]]|Windows上でDockerを利用するためのツール|開発時に成果物をイメージ化するなどに使う？|全員|　　|
+|[[IBM Cloud CLI]]|IBMクラウドへのコマンドコンソール|Kubernetesクラスタの利用と合わせて使うので入れておく|全員|　　|
+|[[kubectl]]|Kubernetesへ命令を与えるkubectlコマンドを利用するためのCLI|kubernetesのコマンドラインでの利用に|全員|　　|
 
-### 用途
-
-* Windows上でBash（Unix系のコマンド操作）したりできるようになるツール
-* Gitbashなので、gitコマンドも利用できる
-* 後述のkubectl等を導入すれば、kuberentesの操作もできる
-* 他でも代用可能な機能なので必須ではない
-
-### インストール手順
-
-## VSCode
-
-### 用途
-
-* 色んな言語に対応したコードエディター
-* 拡張機能を追加することで、kuernetesやgitとの連携も行える
-
-
-## Ubuntu
-
-### 用途
-
-* LinuxOS
-* Windowsに仮想OSとしてインストールしておくと、Windowsじゃ利用できないものをローカル上で実行できる
-
-## Docker for Windows
-
-### 用途
-
-* ローカル上にDockerをインストール
-* 開発時に成果物をイメージ化するなどに使う？
-
-## IBM Cloud CLI
-
-### 用途
-
-* IBMクラウドへのコマンドコンソール
-* Kubernetesクラスタの利用と合わせて使うので入れておく
-
-## kubectl
-
-### 用途
-
-* Kubernetesへ命令を与えるkubectlコマンドを利用するためのCLI
-* kubectlコマンドを使うために入れるって認識ぐらいでよい
-
-## helm（使う？）
-
-### 用途
-
-* Kubernetesのパッケージマネージャー
-* kubernetes上にソフトウェアを簡単に入れる際に利用するコマンド
-* yumやaptのkubernetes版って考えるととっかかりやすいかも
-
-## kustomize
-
-### 用途
-
-* こちらもパッケージマネージャ
-* 
-
-## kubeseal
-
-### 用途
-
-# 登録するもの
-
-## Slack
-
-### 用途
-
-## トレロ
-
-### 用途
-
-## IBMCloud
-
-### 用途
-
-## Github
-
-### 用途
-
-#  使い方知る必要あるもの
-
-## docker
-
-## git系の使い方
-
-
-## kubernets基本
 
 
