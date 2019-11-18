@@ -17,7 +17,7 @@
 |名前|説明|用途|導入対象者|
 |---|---|---|---|
 |[[Gitbash]]|Windows上でBashやgitコマンドが利用できるようになるツール|kubernetesのコントールやgitのコマンドでの利用|他で代用可能なので任意|
-|[[VSCode]]|色んな言語に対応したコードエディター|git、kubernetes用途は様々。  拡張機能を追加することで、kuernetesやgitとの連携も行える|全員入れた方がよい|
+|[[VSCode]]|IDE。また色んな言語に対応したコードエディター|IDEとしてだけでなく、拡張機能を追加することで、kuernetesやgitとの連携も行える|全員入れた方がよい|
 |[[Ubuntu]]|LinuxOS|Windowsに仮想OSとしてインストールしておくと、Windowsじゃ利用できないものをローカル上で実行できる|必要に応じて|
 |[[Docker for Windows]]|Windows上でDockerを利用するためのツール|開発時に成果物をイメージ化するなどに使う？|全員|
 |[[IBM Cloud CLI]]|IBMクラウドへのコマンドコンソール|Kubernetesクラスタの利用と合わせて使うので入れておく|全員|
